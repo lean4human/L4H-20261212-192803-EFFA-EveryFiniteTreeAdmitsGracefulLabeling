@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Show that every finite tree $T$ admits an injective vertex labeling $f\\colon V(T)\\to\\{0,1,\\ldots,m\\}$ for which the absolute edge differences $|f(u)-f(v)|$, taken over the edges $\\{u,v\\}\\in E(T)$, take each value in $\\{1,\\ldots,m\\}$ exactly once.",
+      "id": "every-tree",
+      "lean_fragment": "∀ {V : Type} [Fintype V] [DecidableEq V]\n    (T : SimpleGraph V) [DecidableRel T.Adj], T.IsTree →\n  let m := T.edgeFinset.card\n  ∃ f : V → ℕ,\n    Function.Injective f ∧\n    (∀ v, f v ≤ m) ∧\n    T.edgeFinset.image (fun e =>\n      e.lift ⟨fun u v => Int.natAbs ((f u : ℤ) - (f v : ℤ)),\n              fun u v => by\n                show ((f u : ℤ) - f v).natAbs = ((f v : ℤ) - f u).natAbs\n                rw [← Int.natAbs_neg, neg_sub]⟩) = Finset.Icc 1 m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "图 $T$ 是有限、简单、无向、连通且无环的图。",
+      "id": "finite-simple-tree",
+      "lean_fragment": "∀ {V : Type} [Fintype V] [DecidableEq V]\n    (T : SimpleGraph V) [DecidableRel T.Adj], T.IsTree →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $m=|E(T)|$ be the number of edges.",
+      "id": "edge-count",
+      "lean_fragment": "let m := T.edgeFinset.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "an injective vertex labeling $f\\colon V(T)\\to\\{0,1,\\ldots,m\\}$",
+      "id": "injective-bounded-labels",
+      "lean_fragment": "∃ f : V → ℕ,\n    Function.Injective f ∧\n    (∀ v, f v ≤ m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the absolute edge differences $|f(u)-f(v)|$, taken over the edges $\\{u,v\\}\\in E(T)$",
+      "id": "unordered-edge-difference",
+      "lean_fragment": "T.edgeFinset.image (fun e =>\n      e.lift ⟨fun u v => Int.natAbs ((f u : ℤ) - (f v : ℤ)),\n              fun u v => by\n                show ((f u : ℤ) - f v).natAbs = ((f v : ℤ) - f u).natAbs\n                rw [← Int.natAbs_neg, neg_sub]⟩)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "将 $\\{1,\\ldots,m\\}$ 中的每个整数恰好取一次。",
+      "id": "each-edge-difference-once",
+      "lean_fragment": "T.edgeFinset.image (fun e =>\n      e.lift ⟨fun u v => Int.natAbs ((f u : ℤ) - (f v : ℤ)),\n              fun u v => by\n                show ((f u : ℤ) - f v).natAbs = ((f v : ℤ) - f u).natAbs\n                rw [← Int.natAbs_neg, neg_sub]⟩) = Finset.Icc 1 m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the one-vertex tree, $m=0$ and the set of edge differences is empty.",
+      "id": "one-vertex",
+      "lean_fragment": "let m := T.edgeFinset.card\n  ∃ f : V → ℕ,\n    Function.Injective f ∧\n    (∀ v, f v ≤ m) ∧\n    T.edgeFinset.image (fun e =>\n      e.lift ⟨fun u v => Int.natAbs ((f u : ℤ) - (f v : ℤ)),\n              fun u v => by\n                show ((f u : ℤ) - f v).natAbs = ((f v : ℤ) - f u).natAbs\n                rw [← Int.natAbs_neg, neg_sub]⟩) = Finset.Icc 1 m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a3f25563432df15772a9ffedb6efd48787e1e8b2",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement says that every finite tree admits distinct vertex labels from zero through the number of edges and realizes each positive edge difference in that range exactly once.",
+      "credit": "Alexander Rosa defined beta valuations and recorded the conjecture on page 352 of his 1967 paper without naming a proposer in that passage. On page 355 he credits Gerhard Ringel with the complete graph decomposition conjecture and Anton Kotzig with its cyclic version. Rosa gave alpha valuations for paths and caterpillars, and Solomon W. Golomb later introduced the term graceful labeling.",
+      "motivation": "A graceful labeling gives a cyclic decomposition of the complete graph whose vertex count is one more than twice the tree's edge count. The cyclic translates of each tree edge cover the complete graph edges with the corresponding cyclic distance.",
+      "statement": "Show that every finite tree $T$ admits an injective vertex labeling $f\\colon V(T)\\to\\{0,1,\\ldots,m\\}$ for which the absolute edge differences $|f(u)-f(v)|$, taken over the edges $\\{u,v\\}\\in E(T)$, take each value in $\\{1,\\ldots,m\\}$ exactly once.",
+      "title": "Graceful Tree Conjecture"
+    },
+    "zh": {
+      "contribution": "形式化题面要求每棵有限树都能使用从零到边数的互异整数为顶点标号，并让该范围内的每个正整数都恰好出现一次作为绝对边差。",
+      "credit": "亚历山大·罗萨定义了贝塔标号，并在 1967 年论文第 352 页记载猜想，原句未指名提出者。同一篇论文第 355 页将完全图分解归于格哈德·林格尔，将循环分解归于安东·科齐格。罗萨为路径和毛毛虫树给出了阿尔法标号，所罗门·戈隆布后来引入了优美标号这一名称。",
+      "motivation": "一棵树的优美标号可以用来把完全图循环分解成这棵树的副本。完全图的顶点数是树的边数的两倍加一。每条树边经循环平移，恰好覆盖完全图中对应循环距离的所有边。",
+      "statement": "证明每棵有限树 $T$ 都存在一个单射顶点标号 $f\\colon V(T)\\to\\{0,1,\\ldots,m\\}$，使各边 $\\{u,v\\}\\in E(T)$ 两端标号差的绝对值 $|f(u)-f(v)|$ 将 $\\{1,\\ldots,m\\}$ 中的每个整数恰好取一次。",
+      "title": "优美树猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-192803-EFFA-EveryFiniteTreeAdmitsGracefulLabeling",
+  "review_scope": {
+    "boundary_cases": "单顶点树的顶点标号为零，边集和目标差值区间均为空。单边树可给两端标零和一，边差为一。空顶点图不满足树的连通条件。",
+    "correspondence": {
+      "conclusion": "证明目标须对每棵有限树给出同时满足顶点与边差条件的标号。否证须确定存在无法这样标号的有限树。",
+      "correspondence": "冻结稿的英文和中文都写明顶点单射、两端标号差取绝对值以及每个目标值恰好出现一次。Lean 中有限像集等于目标区间。边集与区间的元素个数相等，所以每个差值只有一条原边。冻结稿和管理回读的十六处公式均由所给 KaTeX 解析通过。",
+      "definitions": "印刷第 349 页规定顶点标号是到非负整数的单射，并定义绝对边差。第 350 页第一项条件规定顶点标号上界为边数，第三项条件规定边值集合恰是从一到边数的整数。",
+      "hypotheses": "原文的图有限、无向、无自环与重边，猜想又要求连通且无环。冻结目标用有限顶点类型、简单图和树条件表达这些假设。",
+      "reviewer": "site-review-mOtEH0hVTXeyZAQi5f9x2SROw997cE-EcSpqaN62LWM",
+      "scope": "第 355 页分别记载林格尔的完全图分解猜想和科齐格的循环分解猜想。蒙哥马利、波克罗夫斯基和苏达科夫在其论文的猜想八点一沿用三人联名，并在引言区分这两个分解问题与罗萨记录的标号问题。",
+      "source_statement": "罗萨的论文载于 1966 年罗马会议的 1967 年论文集。印刷第 352 页定理三之前的未编号猜想要求每棵树都有贝塔标号。"
+    },
+    "dependencies": "冻结目标引入 Mathlib 中的简单图、有限边集、无序对和整数绝对值。固定上游声明的标号主体与冻结目标一致。Lean 的编译和命题验收由服务端处理。",
+    "domains": "顶点可由任意有限集合表示，无向边由无序顶点对表示。顶点标号取自然数，边差在整数中相减后取绝对值，结果是自然数。有限顶点集可重编号到同样多的有限序号。",
+    "nonvacuity": "任意有限非空路径均在量化范围内。单顶点和单边情形各有满足全部条件的标号。",
+    "preparer": "site-publication-a3f25563432df15772a9ffedb6efd48787e1e8b2",
+    "reviewer": "site-review-mOtEH0hVTXeyZAQi5f9x2SROw997cE-EcSpqaN62LWM",
+    "source_sha256": "76c89b03e5961b4e7f1d853cbee92e25dffbb666077591595bb45249f22e60b6",
+    "target_digest": "7a70e7347af7f9e0cf47b4b9ba69a2f64597f90d0003225b20fd16767fabe371"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alexander Rosa"
+    ],
+    "locator": "Rosa, p. 352, second paragraph before Theorem 3. The injective valuation is defined on p. 349 and beta-valuations by conditions (a) and (c) on p. 350.",
+    "path": "README.md",
+    "prior_credit": "Alexander Rosa recorded the conjecture and defined beta-valuations in the 1967 proceedings. The conjecture sentence leaves its proposer unnamed. Rosa proved the case of paths and caterpillars in Theorem 2. Solomon W. Golomb introduced the term graceful labeling.",
+    "revision": "a3f25563432df15772a9ffedb6efd48787e1e8b2",
+    "sha256": "76c89b03e5961b4e7f1d853cbee92e25dffbb666077591595bb45249f22e60b6"
+  },
+  "source_digest": "76c89b03e5961b4e7f1d853cbee92e25dffbb666077591595bb45249f22e60b6",
+  "sources": {
+    "README.md": {
+      "sha256": "76c89b03e5961b4e7f1d853cbee92e25dffbb666077591595bb45249f22e60b6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ {V : Type} [Fintype V] [DecidableEq V]\n    (T : SimpleGraph V) [DecidableRel T.Adj], T.IsTree →\n  let m := T.edgeFinset.card\n  ∃ f : V → ℕ,\n    Function.Injective f ∧\n    (∀ v, f v ≤ m) ∧\n    T.edgeFinset.image (fun e =>\n      e.lift ⟨fun u v => Int.natAbs ((f u : ℤ) - (f v : ℤ)),\n              fun u v => by\n                show ((f u : ℤ) - f v).natAbs = ((f v : ℤ) - f u).natAbs\n                rw [← Int.natAbs_neg, neg_sub]⟩) = Finset.Icc 1 m\n)\n",
+    "state": "preparing",
+    "target_digest": "7a70e7347af7f9e0cf47b4b9ba69a2f64597f90d0003225b20fd16767fabe371"
+  },
+  "target_id": "proposition"
+}
