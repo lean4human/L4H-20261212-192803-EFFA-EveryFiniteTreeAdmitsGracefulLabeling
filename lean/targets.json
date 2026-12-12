@@ -9,5 +9,33 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-192803-EFFA-EveryFiniteTreeAdmitsGracefulLabeling",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Show that every finite tree $T$ admits an injective vertex labeling $f\\colon V(T)\\to\\{0,1,\\ldots,m\\}$ for which the absolute edge differences $|f(u)-f(v)|$, taken over the edges $\\{u,v\\}\\in E(T)$, take each value in $\\{1,\\ldots,m\\}$ exactly once.",
+          "title": "Graceful Tree Conjecture",
+          "value": "The formal statement fixes the vertex label range and requires every positive edge difference up to the number of edges to occur. A proof would cover all finite trees, and a disproof would give a finite tree with no such labeling."
+        },
+        "zh": {
+          "statement": "证明每棵有限树 $T$ 都存在一个单射顶点标号 $f\\colon V(T)\\to\\{0,1,\\ldots,m\\}$，使各边 $\\{u,v\\}\\in E(T)$ 两端标号差的绝对值 $|f(u)-f(v)|$ 将 $\\{1,\\ldots,m\\}$ 中的每个整数恰好取一次。",
+          "title": "优美树猜想",
+          "value": "形式化命题固定顶点标号的取值范围，并要求从一到边数的每个正整数均作为边差值出现。证明须覆盖所有有限树，否证可给出一棵无法按此条件标号的有限树。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alexander Rosa"
+        ],
+        "locator": "Rosa, p. 352, second paragraph before Theorem 3. The injective valuation is defined on p. 349 and beta-valuations by conditions (a) and (c) on p. 350.",
+        "path": "README.md",
+        "prior_credit": "Alexander Rosa recorded the conjecture and defined beta-valuations in the 1967 proceedings. The conjecture sentence leaves its proposer unnamed. Rosa proved the case of paths and caterpillars in Theorem 2. Solomon W. Golomb introduced the term graceful labeling.",
+        "revision": "5525608e897cff7b7a73a1ecd97a59b49b8fd597",
+        "sha256": "60298f015ed1c3b2b25654d1fc70bd40938cd19da4397ed179faa003fb0c08ab"
+      },
+      "state": "preparing",
+      "target_digest": "7a70e7347af7f9e0cf47b4b9ba69a2f64597f90d0003225b20fd16767fabe371"
+    }
+  }
 }
