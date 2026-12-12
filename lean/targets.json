@@ -31,8 +31,8 @@
         "locator": "Rosa, p. 352, second paragraph before Theorem 3. The injective valuation is defined on p. 349 and beta-valuations by conditions (a) and (c) on p. 350.",
         "path": "README.md",
         "prior_credit": "Alexander Rosa recorded the conjecture and defined beta-valuations in the 1967 proceedings. The conjecture sentence leaves its proposer unnamed. Rosa proved the case of paths and caterpillars in Theorem 2. Solomon W. Golomb introduced the term graceful labeling.",
-        "revision": "5525608e897cff7b7a73a1ecd97a59b49b8fd597",
-        "sha256": "60298f015ed1c3b2b25654d1fc70bd40938cd19da4397ed179faa003fb0c08ab"
+        "revision": "a3f25563432df15772a9ffedb6efd48787e1e8b2",
+        "sha256": "76c89b03e5961b4e7f1d853cbee92e25dffbb666077591595bb45249f22e60b6"
       },
       "state": "preparing",
       "target_digest": "7a70e7347af7f9e0cf47b4b9ba69a2f64597f90d0003225b20fd16767fabe371"
