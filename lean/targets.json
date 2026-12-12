@@ -24,6 +24,30 @@
           "value": "形式化命题固定顶点标号的取值范围，并要求从一到边数的每个正整数均作为边差值出现。证明须覆盖所有有限树，否证可给出一棵无法按此条件标号的有限树。"
         }
       },
+      "review": {
+        "boundary_cases": "单顶点树的顶点标号为零，边集和目标差值区间均为空。单边树可给两端标零和一，边差为一。空顶点图不满足树的连通条件。",
+        "correspondence": {
+          "conclusion": "证明目标须对每棵有限树给出同时满足顶点与边差条件的标号。否证须确定存在无法这样标号的有限树。",
+          "correspondence": "冻结稿的英文和中文都写明顶点单射、两端标号差取绝对值以及每个目标值恰好出现一次。Lean 中有限像集等于目标区间。边集与区间的元素个数相等，所以每个差值只有一条原边。冻结稿和管理回读的十六处公式均由所给 KaTeX 解析通过。",
+          "definitions": "印刷第 349 页规定顶点标号是到非负整数的单射，并定义绝对边差。第 350 页第一项条件规定顶点标号上界为边数，第三项条件规定边值集合恰是从一到边数的整数。",
+          "hypotheses": "原文的图有限、无向、无自环与重边，猜想又要求连通且无环。冻结目标用有限顶点类型、简单图和树条件表达这些假设。",
+          "reviewer": "site-review-mOtEH0hVTXeyZAQi5f9x2SROw997cE-EcSpqaN62LWM",
+          "scope": "第 355 页分别记载林格尔的完全图分解猜想和科齐格的循环分解猜想。蒙哥马利、波克罗夫斯基和苏达科夫在其论文的猜想八点一沿用三人联名，并在引言区分这两个分解问题与罗萨记录的标号问题。",
+          "source_statement": "罗萨的论文载于 1966 年罗马会议的 1967 年论文集。印刷第 352 页定理三之前的未编号猜想要求每棵树都有贝塔标号。"
+        },
+        "dependencies": "冻结目标引入 Mathlib 中的简单图、有限边集、无序对和整数绝对值。固定上游声明的标号主体与冻结目标一致。Lean 的编译和命题验收由服务端处理。",
+        "domains": "顶点可由任意有限集合表示，无向边由无序顶点对表示。顶点标号取自然数，边差在整数中相减后取绝对值，结果是自然数。有限顶点集可重编号到同样多的有限序号。",
+        "evidence": {
+          "audit_sha256": "071f813b3fec272ab36ee7fe8260d1f1d31b5390318aea9b215abb69f58cc9d2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3867d0b7dd654e902891818f909fd2bb1011d023c219e64a273292a5d11608fc"
+        },
+        "nonvacuity": "任意有限非空路径均在量化范围内。单顶点和单边情形各有满足全部条件的标号。",
+        "preparer": "site-publication-a3f25563432df15772a9ffedb6efd48787e1e8b2",
+        "reviewer": "site-review-mOtEH0hVTXeyZAQi5f9x2SROw997cE-EcSpqaN62LWM",
+        "source_sha256": "76c89b03e5961b4e7f1d853cbee92e25dffbb666077591595bb45249f22e60b6",
+        "target_digest": "7a70e7347af7f9e0cf47b4b9ba69a2f64597f90d0003225b20fd16767fabe371"
+      },
       "source": {
         "authors": [
           "Alexander Rosa"
@@ -34,7 +58,7 @@
         "revision": "a3f25563432df15772a9ffedb6efd48787e1e8b2",
         "sha256": "76c89b03e5961b4e7f1d853cbee92e25dffbb666077591595bb45249f22e60b6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7a70e7347af7f9e0cf47b4b9ba69a2f64597f90d0003225b20fd16767fabe371"
     }
   }
